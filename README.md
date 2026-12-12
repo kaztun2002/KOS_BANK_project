@@ -138,6 +138,9 @@ Business stakeholders will be able to ask questions such as:
 
 This capability aims to reduce dependency on technical teams and make enterprise data more accessible to non-technical stakeholders.
 
+## 5.0 Implementation architecture high level
+![Implementation architecture high level](docs/data_model/Implementation_architecture.png)
+
 ## 5. High-Level Solution Architecture
 
 ```
