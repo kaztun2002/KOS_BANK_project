@@ -76,11 +76,11 @@ The framework will be designed to accommodate additional data sources as the pla
 
 ### Source Data Model
 
-![KOS Bank Source Data Model](docs/data_models/source_data_model.png)
+![KOS Bank Source Data Model](docs/data_model/source_data_model.png)
 
 ### Entity Relationships for the Source Data Model
 
-![KOS Bank ER Source Data Model](docs/data_models/KOS_Bank_Source_model.png)
+![KOS Bank ER Source Data Model](docs/data_model/KOS_Bank_Source_model.png)
 
 ### 4.3 Medallion Architecture
 
