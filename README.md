@@ -74,13 +74,13 @@ The initial integration scope includes:
 
 The framework will be designed to accommodate additional data sources as the platform evolves.
 
-## Source Data Model
+### Source Data Model
 
 ![KOS Bank Source Data Model](docs/data_models/source_data_model.png)
 
-## Entity Relationships for the Source Data Model
+### Entity Relationships for the Source Data Model
 
-![KOS Bank Source Data Model](docs/data_models/KOS_Bank_Source_model.png)
+![KOS Bank ER Source Data Model](docs/data_models/KOS_Bank_Source_model.png)
 
 ### 4.3 Medallion Architecture
 
