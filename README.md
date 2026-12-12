@@ -82,6 +82,10 @@ The framework will be designed to accommodate additional data sources as the pla
 
 ![KOS Bank ER Source Data Model](docs/data_model/KOS_ER_source_model.png)
 
+### Metadata model
+
+![KOS Bank Metadata tables](docs/data_model/metadata_model.png)
+
 ### 4.3 Medallion Architecture
 
 Implement a multi-layered data architecture to progressively improve data quality, consistency and business usability.
@@ -141,7 +145,7 @@ This capability aims to reduce dependency on technical teams and make enterprise
 ## 5.0 Implementation architecture high level
 ![Implementation architecture high level](docs/data_model/Implementation_architecture.png)
 
-## 5. High-Level Solution Architecture
+## 5.1 High-Level Solution Architecture
 
 ```
               Enterprise Data Sources
