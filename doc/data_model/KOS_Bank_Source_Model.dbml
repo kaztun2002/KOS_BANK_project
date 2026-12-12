@@ -1,0 +1,89 @@
+// KOS Bank source model. Types absent in screenshot are proposed, not verified.
+// Branches -> Accounts inferred from branch_code FK. Gateway optionality assumed.
+
+Table BRANCHES {
+  branch_code varchar [pk]
+  branch_name varchar // proposed type
+  city varchar // proposed type
+  state varchar // proposed type
+  region varchar // proposed type
+  created_at timestamp // proposed type
+}
+
+Table CUSTOMERS {
+  customer_id int [pk]
+  branch_code varchar
+  first_name varchar // proposed type
+  last_name varchar // proposed type
+  date_of_birth date // proposed type
+  pan_number varchar // proposed type
+  email varchar // proposed type
+  phone_number varchar // proposed type
+  kyc_status varchar // proposed type
+  created_at timestamp // proposed type
+  updated_at timestamp // proposed type
+}
+
+Table ACCOUNTS {
+  account_id bigint [pk]
+  customer_id int
+  branch_code varchar
+  account_type varchar // proposed type
+  balance decimal(18,2) // proposed type
+  currency varchar // proposed type
+  status varchar // proposed type
+  opened_date date // proposed type
+  created_at timestamp // proposed type
+  updated_at timestamp // proposed type
+}
+
+Table TRANSACTIONS {
+  txn_id bigint [pk]
+  account_id bigint
+  txn_type varchar // proposed type
+  amount decimal(18,2) // proposed type
+  txn_timestamp timestamp // proposed type
+  channel varchar // proposed type
+  status varchar // proposed type
+  created_at timestamp // proposed type
+}
+
+Table CREDIT_BUREAU_REPORTS {
+  report_id bigint [pk] // proposed type
+  customer_id int // proposed type
+  credit_score int // proposed type
+  risk_grade varchar // proposed type
+  external_active_loans int // proposed type
+  external_overdue_amount decimal(18,2) // proposed type
+  bureau_pull_date date // proposed type
+}
+
+Table PAYMENT_GATEWAY_LOGS {
+  txn_id bigint [pk] // proposed type
+  gateway_name varchar // proposed type
+  gateway_status varchar // proposed type
+  response_code varchar // proposed type
+  processing_time_ms int // proposed type
+  device_type varchar // proposed type
+  geo_location varchar // proposed type
+  processed_timestamp timestamp // proposed type
+}
+
+Ref: BRANCHES.branch_code < CUSTOMERS.branch_code
+Ref: CUSTOMERS.customer_id < ACCOUNTS.customer_id
+Ref: BRANCHES.branch_code < ACCOUNTS.branch_code
+Ref: ACCOUNTS.account_id < TRANSACTIONS.account_id
+Ref: CUSTOMERS.customer_id < CREDIT_BUREAU_REPORTS.customer_id
+Ref: TRANSACTIONS.txn_id - PAYMENT_GATEWAY_LOGS.txn_id
+
+TableGroup SQL_Server {
+  BRANCHES
+  CUSTOMERS
+  ACCOUNTS
+  TRANSACTIONS
+}
+
+TableGroup Blob_Storage {
+  CREDIT_BUREAU_REPORTS
+  PAYMENT_GATEWAY_LOGS
+}
